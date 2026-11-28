@@ -18,7 +18,7 @@ void writeGameSummaryReport(const char* filename, int score, int remainingEnergy
     if(victory)
     summary<<"Result: Victory"<<endl;
     else
-    summary<<"Result: Lost"<<endl;
+    summary<<"Result: Defeat"<<endl;
     summary<<"Energy: "<<remainingEnergy<<endl;
     summary<<"Time: "<<remainingTime<<endl;
     summary<<"Score: "<<score<<endl;
