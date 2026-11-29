@@ -16,7 +16,7 @@ Neighbouring rooms on a floor are joined by a door, a window, a locked door (nee
 - `data/` – `building.txt` (map), `initial-state.txt` (starting values) and `test.txt` (sample run)
 - `out/` – `savegame.txt` and `game_summary.txt`
 - `docs/` – architecture diagram, flowchart and console screenshot
-
+- The `out/` folder must exist before running, because the game writes its log and save files there.
 The project is purely procedural: no structs or classes, only `int`, `char`, `bool` and arrays.
 
 ## Build
@@ -86,6 +86,10 @@ Both `fc` commands print `FC: no differences encountered`, so the same commands 
 
 ## Choices and assumptions
 
+- At startup the game checks the map: a flood fill from F1-R1 must reach all 20 rooms (doors, windows, stairs, lifts and the locked door count as connections, walls do not). If not, the      game stops with an error such as `Invalid Map, Only 17/20 rooms are reachable`.
+- A chosen starting room must also be able to reach F5-R2 (the train platform), otherwise it is rejected.
+- A missing or corrupted `savegame.txt` is rejected (all values are range-checked before use) and a new game starts instead.
+- No dynamic memory is used: all data is in fixed-size arrays with bounds checks, so there are no leaks by design.
 - The map has two Energy Packs in F1-R4, as instructed by the TA. Collecting one removes only that pack.
 - Clue digits are not shown in the room list; they appear only after Inspect.
 - Energy Packs, the Toolkit and the Token are used up immediately when picked up. The normal pickup cost applies first.
