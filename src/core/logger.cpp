@@ -105,6 +105,22 @@ bool saveGameStateToFile(const char* filename, int playerFloor, int playerRoom, 
         }
 
     }
+
+    //log
+    char line[MAX_LINE_LEN];
+
+    save<<"Session audit:"<<endl;
+    ifstream log("out/action_log.txt");
+
+    if(!log.is_open()) {
+        cout<<"No Log Records!"<<endl;
+        return false;
+    }
+
+    while (log.getline(line, MAX_LINE_LEN)) {
+    save<<line<<endl;
+    }
+
     save.close();
     return true;
 }
@@ -150,4 +166,32 @@ bool loadGameStateFromFile(const char* filename, int& playerFloor, int& playerRo
 
     load.close();
     return 1;
+}
+
+
+bool resetLog(){
+    ofstream log("out/action_log.txt");
+
+    if(!log.is_open()) {
+        cout<<"Couldn't open file!"<<endl;
+        return false;
+    }
+
+    log.close();
+    return true;
+}
+
+
+bool logger(const char* action, int& playerFloor, int& playerRoom, int& energy, int& time, int& score){
+
+    ofstream log("out/action_log.txt", ios::app);
+
+    if(!log.is_open()) {
+        cout<<"Couldn't open file!"<<endl;
+        return false;
+    }
+
+    log<<action<<" | "<<"F"<<playerFloor<<"-R"<<playerRoom<<" | "<<"Energy "<<energy<<" | "<<"Time "<<time<<" | "<<"Score "<<score<<endl;
+
+    return true;
 }

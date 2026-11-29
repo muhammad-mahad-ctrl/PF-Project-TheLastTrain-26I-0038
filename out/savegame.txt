@@ -1,0 +1,32 @@
+LASTTRAIN_SAVE
+2 4
+98 49 0
+0
+0 
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+0 
+1 < 
+0 
+2 ) ) 
+0 
+0 
+1 \ 
+0 
+0 
+2 4 * 
+1 ~ 
+2 ; ( 
+1 ! 
+2 % $ 
+1 2 
+0 
+2 7 ^ 
+0 
+1 @ 
+1 & 
+Session audit:
+Move | F4-R1 | Energy 97 | Time 48 | Score0
+Save | F4-R1 | Energy 97 | Time 48 | Score0
+Quit | F4-R1 | Energy 97 | Time 48 | Score0
+Move | F2-R3 | Energy 100 | Time 50 | Score 0
+Move | F2-R4 | Energy 98 | Time 49 | Score 0

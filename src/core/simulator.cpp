@@ -43,7 +43,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
             break;
       }
       
-
+      resetLog();
       //loop jab tk end conditions
       while(true){
             
@@ -67,7 +67,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
               continue;      
             }
 
-            if(action == '7') {clearScreen(); break; }       
+            if(action == '7') {clearScreen(); logger("Quit", playerFloor, playerRoom, energy, time, score); break; }       
             else if(action == '1'){
                clearScreen();
                int floor, room;
@@ -76,10 +76,12 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
                std::cout<<"Enter Target Room: "<<std::endl;
                std::cin>>room;
                handleMoveCommand(floor, room, playerFloor, playerRoom, energy, time, horizontalConn, inventory, inventoryCount, emergencyTripsLeft, lift2Operational);
+               logger("Move", playerFloor, playerRoom, energy, time, score);
             }    
             else if(action == '2'){
                   clearScreen();
                   handleInspectCommand(playerFloor, playerRoom, energy, time, roomEntities,  entityCounts[playerFloor-1][playerRoom-1], objectives, score);
+                  logger("Inspect", playerFloor, playerRoom, energy, time, score);
             } 
             else if(action == '3'){
                   clearScreen();
@@ -92,6 +94,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
 
                   if(itemSymbol == ENT_EMERGENCY_CARD && is_card_collected)
                   emergencyTripsLeft = 3;
+                  logger("Collect", playerFloor, playerRoom, energy, time, score);
             }
             else if(action == '4'){
                   clearScreen();
@@ -99,6 +102,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
                   std::cout<<"Use item: "<<std::endl;
                   std::cin>>itemSymbol;
                   handleUseCommand(itemSymbol, playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives);
+                  logger("Use", playerFloor, playerRoom, energy, time, score);
             }
             else if(action == '5'){
                   clearScreen();
@@ -112,6 +116,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
                   clue[3] = '\0';
                   if (handleUnlockCabinetCommand(clue, playerFloor, playerRoom, objectives, score, roomEntities, entityCounts[playerFloor-1][playerRoom-1]))
                      applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);
+                  logger("Unlock Cabinet", playerFloor, playerRoom, energy, time, score);
             }
             else if(action == '6'){
                   clearScreen();
@@ -119,16 +124,20 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
                   std::cout<<"Game Saved!"<<std::endl;
                   else
                   std::cout<<"Couldnt save!"<<std::endl;
+                  logger("Save", playerFloor, playerRoom, energy, time, score);
             }
 
             if (checkEndConditions(energy, time, objectives)) 
             break;
       }
-      if(objectives[OBJ_MISSION_WON])
+      if(objectives[OBJ_MISSION_WON]){
             printHeader("YOU WON!");
+            logger("Won", playerFloor, playerRoom, energy, time, score);
+      }
       else if(energy <= 0 || time <= 0) {
             objectives[OBJ_MISSION_FAILED] = 1;
             printHeader("WHAT A LOSER!");
+            logger("Defeat", playerFloor, playerRoom, energy, time, score);
       }
 
       writeGameSummaryReport("out/game_summary.txt", score, energy, time, objectives, objectives[OBJ_MISSION_WON]);
