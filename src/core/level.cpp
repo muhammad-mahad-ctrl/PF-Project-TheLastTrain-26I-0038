@@ -2,6 +2,7 @@
 #include "util.h"
 #include<fstream>
 #include<iostream>
+#include<physics.h>
 
 using namespace std;
 
@@ -198,13 +199,44 @@ bool loadInitialState(const char *filename, int &playerFloor, int &playerRoom, i
 
 bool validateStartingRoom(int startFloor, int startRoom, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]){
 
-  (void)horizontalConn;
+  if(startFloor < 1 || startFloor > NUM_FLOORS) return false;
+  if(startRoom < 1 || startRoom > ROOMS_PER_FLOOR) return false;
 
-  if(startFloor < 1 || startFloor > NUM_FLOORS)
-  return false;
-  if(startRoom < 1 || startRoom > ROOMS_PER_FLOOR)
-  return false;
-  else
-  return true;
+  bool visited[NUM_FLOORS][ROOMS_PER_FLOOR];
+  countReachableRooms(startFloor, startRoom, horizontalConn, visited);
+  return visited[4][1];   //check agar F5-R2 train?
+}
 
+
+
+//visit a room, phir unvisited rooms
+
+void visitRoom(int floor, int room, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], bool isRoomReachable[NUM_FLOORS][ROOMS_PER_FLOOR]) {
+    
+  isRoomReachable[floor - 1][room - 1] = true; //mark current wala room 
+  
+  for (int floor = 1; floor <= NUM_FLOORS; floor++)//all 20 rooms
+    for (int room = 1; room <= ROOMS_PER_FLOOR; room++) {
+      char type;
+      if (!isRoomReachable[floor - 1][room - 1] && isDirectlyConnected(floor, room, floor, room, horizontalConn, type) && type != CONN_SOLID_WALL)                            
+        visitRoom(floor, room, horizontalConn, isRoomReachable);
+    }
+}
+
+// return kitny rooms reachable hein 
+int countReachableRooms(int startFloor, int startRoom, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], bool isRoomReachable[NUM_FLOORS][ROOMS_PER_FLOOR]) {
+    int count = 0;
+
+    for (int floor = 0; floor < NUM_FLOORS; floor++)                               
+        for (int room = 0; room < ROOMS_PER_FLOOR; room++)
+            isRoomReachable[floor][room] = false;
+
+    visitRoom(startFloor, startRoom, horizontalConn, isRoomReachable); //start sy spread
+    
+    for (int floor = 0; floor < NUM_FLOORS; floor++)//count
+        for (int room = 0; room < ROOMS_PER_FLOOR; room++)
+            if (isRoomReachable[floor][room])
+            count++;
+    
+    return count;
 }

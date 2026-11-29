@@ -66,6 +66,19 @@ void writeGameSummaryReport(const char* filename, int score, int remainingEnergy
     if(objectives[OBJ_TRAIN_PREPARED])  summary<<" (X) " <<"Train Prepared"<< std::endl;
     else  summary<<" ( ) " <<"Train Prepared"<< std::endl;
 
+
+        //log
+    char line[MAX_LINE_LEN];
+
+    summary<<"Session audit:"<<endl;
+    ifstream log("out/action_log.txt");
+
+    if(log.is_open()) {
+        while (log.getline(line, MAX_LINE_LEN)) {
+        summary<<line<<endl;
+        }
+        log.close();
+    }
      summary.close();
 }
 
@@ -120,6 +133,7 @@ bool saveGameStateToFile(const char* filename, int playerFloor, int playerRoom, 
     while (log.getline(line, MAX_LINE_LEN)) {
     save<<line<<endl;
     }
+    log.close();
 
     save.close();
     return true;

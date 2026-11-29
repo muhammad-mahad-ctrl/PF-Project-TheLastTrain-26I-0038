@@ -32,6 +32,14 @@ int main() {
         return 1;
     }
 
+    bool visited[NUM_FLOORS][ROOMS_PER_FLOOR];
+    int reachable = countReachableRooms(1, 1, horizontalConn, visited);
+
+    if (reachable != TOTAL_ROOMS) {
+        std::cerr<<"Error: Invalid Map, Only "<<reachable<<"/"<<TOTAL_ROOMS<<" rooms are reachable"<<std::endl;
+        return 1;
+    }
+
     if (!loadInitialState(initStateFile, playerFloor, playerRoom, energy, time, score,
                           inventory, inventoryCount, objectives, emergencyTripsLeft)) {
         std::cerr << "Error: Could not load " << initStateFile << "\n";

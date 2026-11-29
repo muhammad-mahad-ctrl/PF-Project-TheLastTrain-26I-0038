@@ -19,7 +19,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
             std::cin>>load;
             
             if(load){
-                  load = loadGameStateFromFile("out/save.txt", playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts);
+                  load = loadGameStateFromFile("out/savegame.txt", playerFloor, playerRoom, energy, time, score, inventory, inventoryCount, objectives, emergencyTripsLeft, roomEntities, entityCounts);
                   if (!load) std::cout << "No save game found. New Game Started!" << std::endl;
             }
             if(load){
@@ -43,7 +43,6 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
             break;
       }
       
-      resetLog();
       //loop jab tk end conditions
       while(true){
             
@@ -70,6 +69,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
             if(action == '7') {clearScreen(); logger("Quit", playerFloor, playerRoom, energy, time, score); break; }       
             else if(action == '1'){
                clearScreen();
+               resetLog();
                int floor, room;
                std::cout<<"Enter Target Floor: "<<std::endl;
                std::cin>>floor;

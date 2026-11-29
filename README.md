@@ -80,7 +80,7 @@ fc out\summary1.txt out\summary2.txt
 Both `fc` commands print `FC: no differences encountered`, so the same commands always give the same output and the same summary. On Linux/Mac, use `./last_train < data/test.txt > out/run1.txt` and compare with `diff`.
 
 ## Output files
-
+- `out/action_log.txt` – a running log of every action (location, Energy, Time, Score); copied into `savegame.txt` as the "Session audit" when you save
 - `out/savegame.txt` – the saved game, overwritten each time the player saves
 - `out/game_summary.txt` – the final report (result, score, remaining Energy and Time, objective checklist), written when the game ends
 

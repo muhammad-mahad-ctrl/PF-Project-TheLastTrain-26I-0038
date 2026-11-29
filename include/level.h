@@ -20,4 +20,8 @@ bool validateStartingRoom(int startFloor, int startRoom,
 
 const char* getEntityName(char entitySymbol);
 
+void visitRoom(int floor, int room, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], bool isRoomReachable[NUM_FLOORS][ROOMS_PER_FLOOR]);
+
+int countReachableRooms(int startFloor, int startRoom, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], bool isRoomReachable[NUM_FLOORS][ROOMS_PER_FLOOR]);
+
 #endif // LEVEL_H
