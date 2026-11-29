@@ -211,14 +211,14 @@ bool validateStartingRoom(int startFloor, int startRoom, const char horizontalCo
 
 //visit a room, phir unvisited rooms
 
-void visitRoom(int floor, int room, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], bool isRoomReachable[NUM_FLOORS][ROOMS_PER_FLOOR]) {
-    
-  isRoomReachable[floor - 1][room - 1] = true; //mark current wala room 
-  
-  for (int floor = 1; floor <= NUM_FLOORS; floor++)//all 20 rooms
+void visitRoom(int currentFloor, int currentRoom, const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1], bool isRoomReachable[NUM_FLOORS][ROOMS_PER_FLOOR]) {
+
+  isRoomReachable[currentFloor - 1][currentRoom - 1] = true; //mark current room
+
+  for (int floor = 1; floor <= NUM_FLOORS; floor++)          //all 20 rooms
     for (int room = 1; room <= ROOMS_PER_FLOOR; room++) {
       char type;
-      if (!isRoomReachable[floor - 1][room - 1] && isDirectlyConnected(floor, room, floor, room, horizontalConn, type) && type != CONN_SOLID_WALL)                            
+      if (!isRoomReachable[floor - 1][room - 1] && isDirectlyConnected(currentFloor, currentRoom, floor, room, horizontalConn, type) && type != CONN_SOLID_WALL)
         visitRoom(floor, room, horizontalConn, isRoomReachable);
     }
 }

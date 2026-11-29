@@ -43,6 +43,7 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
             break;
       }
       
+      resetLog();
       //loop jab tk end conditions
       while(true){
             
@@ -69,7 +70,6 @@ void runSimulation(int& playerFloor, int& playerRoom, int& energy, int& time, in
             if(action == '7') {clearScreen(); logger("Quit", playerFloor, playerRoom, energy, time, score); break; }       
             else if(action == '1'){
                clearScreen();
-               resetLog();
                int floor, room;
                std::cout<<"Enter Target Floor: "<<std::endl;
                std::cin>>floor;
